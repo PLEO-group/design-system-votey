@@ -32,7 +32,7 @@ npm run test:tokens
 
 `validate:tokens` sprawdza `tokens/base/colors.json` przed uruchomieniem Style Dictionary. Core colors muszą być nieprzezroczyste; validator odrzuca alpha HEX, `rgba()`/`hsla()`, `transparent`, `color-mix(... transparent)` oraz obiektowe kolory z alpha mniejszym niż `1`.
 
-Build tokenów wymaga Node.js 22 lub nowszego. Pipeline używa Style Dictionary `5.5.0` oraz `@tokens-studio/sd-transforms` `2.0.3`:
+Build tokenów wymaga Node.js 22 lub nowszego. Pipeline używa Style Dictionary `5.8.1` oraz `@tokens-studio/sd-transforms` `2.0.3`:
 
 ```bash
 npm run build:tokens
@@ -48,6 +48,8 @@ pozostaje tymczasowo po stronie komponentu lub aplikacji i będzie migrowany
 razem z komponentami do nowego kontraktu tokenów.
 
 ## Runtime Angulara
+
+Linia 2.x paczki wymaga Angulara 22. Pełny build wymaga Node.js 22.22.3+ w linii 22, 24.15.0+ w linii 24 lub 26+.
 
 Kod Angulara jest publikowany przez osobne wejście, dzięki czemu nie trafia do aplikacji Reactowej:
 

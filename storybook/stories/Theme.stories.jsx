@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {useArgs} from '@storybook/preview-api';
+import {useArgs} from 'storybook/preview-api';
 import lightTokens from '../../tokens/light.json';
 import darkTokens from '../../tokens/dark.json';
 import {StoryPageHeader} from '../components/StoryPageHeader';

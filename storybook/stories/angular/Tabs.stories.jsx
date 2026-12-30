@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 
 function AngularTabsPreview(props) {
   const hostRef = useRef(null);

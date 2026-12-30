@@ -6,8 +6,7 @@ const config = {
     ],
     addons: [
         "@storybook/addon-links",
-        "@storybook/addon-essentials",
-        "@storybook/addon-interactions",
+        "@storybook/addon-docs",
     ],
     staticDirs: [
         '../dist',

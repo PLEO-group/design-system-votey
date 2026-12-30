@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 import "./Menu.stories.scss";
 
 const menuInputs = ["items", "selectedId"];

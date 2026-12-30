@@ -390,7 +390,7 @@ test("Angular subpath exports components, device and SVG registry runtimes witho
   const packageJson = JSON.parse(
     fs.readFileSync(path.join(projectRoot, "package.json"), "utf8"),
   );
-  assert.equal(packageJson.peerDependencies["@angular/forms"], ">=21 <22");
+  assert.equal(packageJson.peerDependencies["@angular/forms"], ">=22 <23");
   assert.equal(
     packageJson.peerDependenciesMeta["@angular/forms"].optional,
     true,

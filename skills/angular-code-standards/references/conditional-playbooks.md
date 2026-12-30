@@ -94,6 +94,10 @@ W trybie edycji sprawdź przepływ w obie strony: odpowiedź API → stan formul
 
 Po zmianie API komponentu zaktualizuj testy i harnessy do rzeczywistego kontraktu zamiast pozostawiać wywołania usuniętych metod lub osłabiać asercje. Przy ryzykownej zmianie obejmującej kontener, projekcję treści i formularz dodaj test integracyjny z prawdziwym template, obok testów jednostkowych logiki. Asercje powinny obejmować warunki widoczności, wartości początkowe, interakcje i dokładny kształt payloadu.
 
+- Dla `ds-date-picker` sprawdź, jak zainstalowana wersja zapisuje i czyści wartość przekazanej kontrolki. Synchronizację wartości powierz kontrolce. Przy serializacji potwierdź w istniejącym kontrakcie, czy pole oznacza datę kalendarzową, czy chwilę w czasie. Zachowaj format API i strefę biznesową rynku, w tym zachowanie przy zmianie czasu.
+- Wymagalność i długość sprawdzaj walidatorami Angular na kontrolce. Komunikaty renderują kontrolki BoxEs lub `ds-validation-errors` dla błędów całego formularza albo reguł obejmujących kilka pól.
+- Przed lokalną obsługą błędu zapisu sprawdź, czy interceptor już wyświetla powiadomienie. Przywróć stan gotowości do zapisu także po błędzie i zachowaj wprowadzone wartości. Obsługę błędu odczytu i widoczność akcji ponowienia oprzyj na regule „Błąd pobierania danych” z [minimalnej checklisty](../SKILL.md#minimalna-checklista).
+
 ## 3.14 Widoki tabelaryczne, listy i layout kolekcji
 
 Domyślnie używaj komponentów tabel, list, paginacji, filtrów, sortowania i empty/loading state z Design System albo z istniejących wzorców projektu. Nie buduj własnego header/body grid, jeśli DS table pokrywa wymagania.
@@ -283,7 +287,7 @@ Jeśli dane są pobierane dla elementów kolekcji, zastosuj również ocenę kos
 - Kolejne otwarcie może wykorzystać pobrane dane. Ustal zakres i ważność cache, uwzględniając zasób, typ, filtry, język oraz uprawnienia, jeśli wpływają na odpowiedź. Nie dodawaj globalnego cache bez potrzeby.
 - Debounce ma jednego właściciela. Sprawdź publiczne API i faktyczne zachowanie komponentu przed dodaniem opóźnienia w RxJS; nie ustawiaj dwóch debounce dla tej samej interakcji.
 - Dla zastępowalnego wyszukiwania preferuj `switchMap` zamiast ręcznych liczników odpowiedzi. Niezależne selektory zachowują niezależne loading, błędy i anulowanie.
-- Błąd jednego źródła powinien pozwalać ponowić to źródło. Nie przeładowuj całego obiektu i wszystkich opcji, jeśli błąd lub mutacja dotyczy mniejszego zakresu.
+- Dodając akcję ponowienia zgodnie z regułą „Błąd pobierania danych” z [minimalnej checklisty](../SKILL.md#minimalna-checklista), powtórz odczyt tylko nieudanego źródła. Nie przeładowuj całego obiektu i wszystkich opcji, jeśli błąd lub mutacja dotyczy mniejszego zakresu.
 - Filtruj lokalnie tylko kompletny zbiór, gdy odpowiada to kontraktowi. Pierwsza strona wyników nie zastępuje wyszukiwania serwerowego.
 
-Jeśli jest to istotne dla zmiany, testuj liczbę wywołań przy wejściu i ponownym otwarciu, ponowienie po błędzie oraz niezależność selektorów. Nie dodawaj testów liczących requesty, których liczba nie jest częścią oczekiwanego zachowania.
+Jeśli jest to istotne dla zmiany, testuj liczbę wywołań przy wejściu i ponownym otwarciu, przewidziane w danym przepływie ponowienie po błędzie oraz niezależność selektorów. Nie dodawaj testów liczących requesty, których liczba nie jest częścią oczekiwanego zachowania.

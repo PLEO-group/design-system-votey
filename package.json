@@ -1,6 +1,6 @@
 {
   "name": "@pleodigital/design-system-votey",
-  "version": "1.0.198",
+  "version": "2.0.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/PLEO-group/design-system-votey"
@@ -23,7 +23,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "files": [
     "dist"
@@ -42,7 +42,7 @@
     "build:angular": "npm run generate:asset-types && ng-packagr -p angular/ng-package.json",
     "transform:icons": "node scripts/clean-generated-icons.mjs react && npx @svgr/cli assets/icons/menu --out-dir dist/assets/react/icons/menu --jsx-runtime classic --typescript --config-file .svgrrc-icons.json && npx @svgr/cli assets/icons/ui --out-dir dist/assets/react/icons/ui --jsx-runtime classic --typescript --config-file .svgrrc-icons.json && npx @svgr/cli assets/icons/logotypes --out-dir dist/assets/react/icons/logotypes --jsx-runtime classic --typescript --config-file .svgrrc-icons-preserve-colors.json && npx @svgr/cli assets/icons/special --out-dir dist/assets/react/icons/special --jsx-runtime classic --typescript --config-file .svgrrc-icons-preserve-colors.json && node scripts/normalize-react-icon-names.mjs",
     "transform:illustrations": "npx @svgr/cli assets/illustrations --out-dir dist/assets/react/illustrations --jsx-runtime classic --typescript --config-file .svgrrc-illustrations.json",
-    "copy:angular-svg": "node scripts/clean-generated-icons.mjs angular && cpx \"assets/{icons,illustrations}/**/*.svg\" dist/assets/angular/svg-raw",
+    "copy:angular-svg": "node scripts/copy-angular-svg.mjs",
     "build": "npm run clean:dist && npm run build:tokens && npm run transform:icons && npm run transform:illustrations && npm run copy:angular-svg && npm run build:angular",
     "storybook": "npm run build:angular && storybook dev -p 6006",
     "build-storybook": "npm run build && storybook build"
@@ -57,17 +57,17 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "flag-icons": "^7.5.0",
-    "node-device-detector": "^2.2.6",
-    "tslib": "^2.8.1"
+    "flag-icons": "^7.10.0",
+    "node-device-detector": "^2.2.9",
+    "tslib": "^2.9.1"
   },
   "peerDependencies": {
-    "@angular/cdk": ">=21 <22",
-    "@angular/common": ">=21 <22",
-    "@angular/core": ">=21 <22",
-    "@angular/forms": ">=21 <22",
-    "@angular/material": ">=21 <22",
-    "@angular/platform-browser": ">=21 <22",
+    "@angular/cdk": ">=22 <23",
+    "@angular/common": ">=22 <23",
+    "@angular/core": ">=22 <23",
+    "@angular/forms": ">=22 <23",
+    "@angular/material": ">=22 <23",
+    "@angular/platform-browser": ">=22 <23",
     "rxjs": "^7.8.0"
   },
   "peerDependenciesMeta": {
@@ -91,34 +91,37 @@
     }
   },
   "devDependencies": {
-    "@angular/cdk": "^21.2.14",
-    "@angular/common": "21.2.17",
-    "@angular/compiler": "21.2.17",
-    "@angular/compiler-cli": "21.2.17",
-    "@angular/core": "21.2.17",
-    "@angular/forms": "21.2.17",
-    "@angular/material": "21.2.14",
-    "@angular/platform-browser": "21.2.17",
-    "@chromatic-com/storybook": "^1.2.0",
-    "@storybook/addon-essentials": "^8.0.0",
-    "@storybook/addon-interactions": "^8.0.0",
-    "@storybook/addon-links": "^8.0.0",
-    "@storybook/blocks": "^8.0.0",
-    "@storybook/react": "^8.0.0",
-    "@storybook/react-vite": "^8.0.0",
-    "@storybook/test": "^8.0.0",
+    "@angular/cdk": "^22.3.6",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/compiler-cli": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/material": "22.3.6",
+    "@angular/platform-browser": "22.3.4",
+    "@chromatic-com/storybook": "^5.6.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-links": "^11.1.2",
+    "@storybook/react": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
     "@svgr/cli": "^8.1.0",
     "@tokens-studio/sd-transforms": "2.0.3",
-    "cpx": "^1.5.0",
-    "jsdom": "^30.1.3",
-    "ng-packagr": "21.2.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "jsdom": "^31.3.0",
+    "ng-packagr": "22.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rxjs": "7.8.2",
-    "sass": "^1.101.3",
-    "storybook": "^8.0.0",
-    "style-dictionary": "5.5.0",
-    "typescript": "5.9.3",
-    "vite": "^6.4.3"
+    "sass": "^1.109.0",
+    "storybook": "^11.1.2",
+    "style-dictionary": "5.8.1",
+    "typescript": "6.0.3",
+    "vite": "^8.4.6"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0",
+      "domutils": "4.1.2"
+    }
   }
 }

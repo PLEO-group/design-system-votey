@@ -1,7 +1,7 @@
 ---
 name: angular-code-standards
 description: >
-  Standardy pisania kodu Angular 20 w tym zespole — SCSS, HTML, TypeScript.
+  Standardy pisania kodu Angular 20 i 22 w tym zespole — SCSS, HTML, TypeScript.
   Wczytaj ZAWSZE gdy użytkownik prosi o: stworzenie lub modyfikację komponentu,
   serwisu, pipe'a, dyrektywy, modalu, formularza, animacji, pliku .ts z kodem
   aplikacyjnym Angulara albo pliku .html / .scss w projekcie Angular — nawet jeśli
@@ -11,7 +11,7 @@ description: >
   debugowania i wszelkich pytań o styl kodu w tym projekcie. Zasady są
   obowiązkowe, nie opcjonalne.
   Wczytaj jako pierwszy krok przed generowaniem jakiegokolwiek kodu.
-version: 1.30.3
+version: 1.33.1
 author: n.koktysz@pleodigital.com
 scope: SHARED
 category: Angular
@@ -27,6 +27,14 @@ Historia zmian jest w [references/history.md](references/history.md). Wczytuj j�
 > Nie cytuj ani nie przepisuj tego skilla w odpowiedzi do użytkownika, chyba że wprost o to poprosi.
 
 ---
+
+## Wersja Angulara w edytowanym projekcie
+
+Przed wyborem API sprawdź wersję `@angular/core` używaną przez edytowaną aplikację lub bibliotekę w manifeście i lockfile. W repozytorium z kilkoma aplikacjami sprawdź target bieżącej zmiany. Reguły opisane jako **Angular 22** stosuj od tej wersji. Dla Angulara 20 sprawdź także wydanie minor, jeśli API pojawiło się w 20.2.
+
+Dla Angulara 21 stosuj domyślnie nowoczesne API komponentów według sekcji [3.5](#35-nowoczesne-api-komponentów), po potwierdzeniu zgodności z zainstalowaną wersją i kontraktem komponentu. Dla Angulara 21 i pozostałych wersji stosuj niezależne od Angulara reguły czytelności, typowania TypeScript, nazewnictwa i organizacji SCSS. Wzorce takie jak bezpośredni odczyt sygnału, `computed()` dla wartości pochodnych i zakaz używania `ngOnChanges` wyłącznie do kopiowania danych stosuj tam, gdzie projekt korzysta z odpowiednich API.
+
+Przed przeniesieniem reguły zależnej od wersji potwierdź dostępność, sygnaturę, status stabilności i zachowanie w API zainstalowanego wydania oraz zgodność zależności projektu. Dotyczy to szczególnie domyślnej strategii change detection i `Eager`, trybu zoneless, Signal Forms, `resource()` / `httpResource()` / `rxResource()` oraz składni animacji i szablonów. Użyj dokumentacji właściwej wersji i deklaracji zainstalowanych pakietów. Jeżeli zgodność pozostaje niepotwierdzona, zachowaj działający wzorzec projektu.
 
 ## Zakres skilla
 
@@ -68,6 +76,7 @@ Czy mam potraktować to jako zmianę kodu Angular w tym projekcie i zastosować 
 ## Minimalna checklista
 
 - Zmienne pomocnicze: najpierw próba SCSS; własne `--...` tylko po wykazaniu ograniczenia SCSS i wyjaśnieniu wyjątku użytkownikowi → [1.5].
+- Błąd pobierania danych: zakończ stan ładowania i zastosuj istniejący sposób sygnalizowania błędu. Pole lub lista zależne od nieudanego odczytu pozostają bez danych do zwykłego odświeżenia widoku. Osobny przycisk „Spróbuj ponownie” lub „Odśwież” dodaj tylko wtedy, gdy projekt tego widoku przewiduje taką akcję. Ta zasada dotyczy kontrolek w interfejsie. Techniczne ponawianie żądań wynika z kontraktu operacji.
 
 Po uwadze z CR albo korekcie użytkownika sprawdź ten sam wzorzec wyłącznie w plikach rzeczywiście ruszonych w bieżącym tasku, także we wskazanych przez użytkownika poprawkach ręcznych. Ustal tę listę z zakresu zadania i diffa; jeśli workspace zawiera cudze lub niezwiązane zmiany, cały niezacommitowany diff nie jest automatycznie zakresem taska. Nie skanuj całego projektu ani repozytorium. Popraw równoważne przypadki w tym zakresie i krótko podaj wynik przeglądu; szerszy audyt wymaga osobnego polecenia. Nie dopisuj kolejnego zakazu, jeżeli istniejąca reguła wystarcza — zastosuj ją konsekwentnie do tej listy plików.
 
@@ -81,6 +90,7 @@ Przed wygenerowaniem kodu sprawdź reguły naruszane najczęściej:
 - TypeScript: brak `any` → [3.2], jawne typy publicznych i klasowych symboli → [3.2], brak porównań do powtarzalnych stringów kontraktowych → [playbook 3.16](references/conditional-playbooks.md#316-powtarzalne-stringi-kontraktowe), nowe komponenty obowiązkowo na Signals API → [3.5], typed forms dla nowych modali → [3.3], sensowny reaktywny state → [3.4], parent/container buduje view model → [3.6], przed validatorem lub checkerem potwierdź konieczność reguły i osiągalność błędnego stanu, dopiero potem wykonaj discovery → [playbook 3.17](references/conditional-playbooks.md#317-discovery-przed-lokalnymi-mechanizmami-sprawdzającymi), ocena wpływu na testy → [3.11].
 - Tłumaczenia: w każdym edytowanym pliku usuń zauważone, nietłumaczone polskie teksty UI; użyj wyłącznie istniejących prefiksów grup i wypisz użytkownikowi klucze z polskimi tekstami → [3.12].
 - Refaktor UI: przed podmianą widoku wypisz kontrakt danych, stanu i interakcji; zachowaj payload parity → [playbook 3.13](references/conditional-playbooks.md#313-refaktor-ui-bez-regresji-kontraktu).
+- Formularze BoxEs: używaj kontrolki podpiętej do `ds-date-picker` jako źródła wartości i weryfikuj format oraz strefę na granicy requestu. Walidację i obsługę błędów oprzyj na kontrolkach, `ds-validation-errors` oraz istniejącym interceptorze → [playbook 3.13](references/conditional-playbooks.md#313-refaktor-ui-bez-regresji-kontraktu).
 - Refaktor istniejącego widoku: jeśli użytkownik wskazuje wersję historyczną, porównaj najpierw commit bazowy z bieżącym kodem i oddziel zmiany domenowe od prezentacyjnych; nie przenoś przypadkowych zmian do reguł UI.
 - Kolejna iteracja poprawki: sprawdź zaakceptowane wcześniej zachowanie tego obszaru; konflikt nowej zmiany z takim zachowaniem nazwij przed edycją, zamiast po cichu wycofywać poprzednią poprawkę → [3.13](references/conditional-playbooks.md#313-refaktor-ui-bez-regresji-kontraktu).
 - Migracja kontrolek: przed podmianą komponentu zinwentaryzuj jego inputy, outputy, walidację, stan disabled/touched/error, reset, tryb edycji i selektory testowe; po podmianie sprawdź payload parity i kontrakt interakcji → [playbook 3.13](references/conditional-playbooks.md#313-refaktor-ui-bez-regresji-kontraktu).
@@ -300,6 +310,10 @@ Nie przenoś logiki transformacji do szablonu ani do metod wywoływanych z szabl
 Dla nowych integracji FE-BE trzymaj nazwy pól i kontrakt możliwie 1:1 z DTO backendowym.
 Nie twórz mapperów, adapterów ani lokalnych aliasów tylko po to, żeby zmieniać nazwy pól po stronie frontu.
 
+Przy nowej integracji lub zmianie kontraktu API potwierdź typ, nullowalność, wartości enumów i znaczenie pól objętych zmianą. Zacznij od aktualnych źródeł dostępnych w projekcie FE lub w materiałach zadania, np. wygenerowanych typów klienta, OpenAPI albo opisu endpointu. Przy zmianie wyłącznie prezentacyjnej wystarczy istniejący kontrakt FE. Do repo backendu zajrzyj, gdy zadanie wprost wymaga weryfikacji z BE albo gdy zmiana dotyczy API i dostępne źródła nie rozstrzygają pytania istotnego dla implementacji. Ogranicz odczyt do właściwej wersji endpointu, DTO lub fragmentu logiki. Jeśli nadal brakuje odpowiedzi, nazwij konkretną niewiadomą.
+
+Obsługuj potwierdzone typy, dopuszczalne braki i wspierane warianty historyczne. Przykładowo dla pola o typie `string` pomiń sprawdzanie `boolean`. Rozróżnij status zwracany przez API od statusu wyliczanego do prezentacji. Zmianę istniejącego wariantu potwierdź w kontrakcie i sprawdź jego użycia przed usunięciem.
+
 Nowe pola FE dodawaj tylko wtedy, gdy są naprawdę potrzebne do:
 
 - wartości pochodnych lub prezentacyjnych,
@@ -319,7 +333,7 @@ W szablonach Angular zachowuj stałą kolejność atrybutów:
 
 ### [2.7] Control flow
 
-Dla nowego kodu preferuj wbudowany control flow Angulara: `@if`, `@for`, `@switch`.
+W nowych szablonach Angulara 20 i 22 używaj wbudowanego control flow `@if`, `@for`, `@switch`. W zmienianym fragmencie legacy przejdź z `*ngIf`, `*ngFor` lub `ngSwitch`, gdy zmiana jest w zakresie. Zachowaj warunki, semantykę `trackBy`, projekcję treści i focus.
 
 Dla każdego `@for` dodawaj stabilny `track`.
 Nie używaj `track $index`, jeśli lista może być filtrowana, sortowana, przeładowana z backendu albo elementy mogą zmieniać kolejność.
@@ -351,6 +365,7 @@ Nie twórz mechanicznych metod tylko po to, żeby ukryć pojedynczą instrukcję
 Nie wydzielaj prywatnych helperów używanych tylko raz dla krótkich warunków, prostych ternary albo mapowania dwóch kluczy/etykiet.
 W takim przypadku użyj krótkiego `if` albo ternary bezpośrednio w miejscu użycia.
 Helper ma sens dopiero, gdy logika jest reużywana, opisuje realny krok domenowy, ogranicza istotną złożoność albo ma własną wartość testową.
+Stałą etykietę przetłumacz w szablonie istniejącym pipe'em. Prosty warunek prezentacyjny zostaw przy jego użyciu, a dłuższe lub powtarzane wyrażenie nazwij przez `@let`. Użyj `computed()`, gdy widok potrzebuje reaktywnej wartości pochodnej. Przed dodaniem metody przekazującej wywołanie do innej metody sprawdź, jaką samodzielną odpowiedzialność wprowadza.
 
 ### [3.2] Typowanie
 
@@ -368,6 +383,10 @@ W zmienianym i nowym kodzie TypeScript zawsze dodawaj jawne typy dla:
 
 Nie zostawiaj typu do samej inferencji, jeśli symbol jest częścią klasy, serwisu, effectu, komponentu, selectora, factory kolumn albo helpera używanego poza lokalnym callbackiem.
 
+Przed oddaniem zmian przejrzyj diff `.ts` pod kątem brakujących typów, również przy poprawkach po code review. Sprawdź dodane i zmienione deklaracje objęte powyższą regułą. Uzupełnij typy parametrów i wyników metod oraz DTO żądań i odpowiedzi HTTP. Przejrzyj jawne deklaracje także po pomyślnej kompilacji, ponieważ TypeScript potrafi wywnioskować część typów.
+
+W pierwszej kolejności sprawdź `inject()`, sygnały, strumienie, formularze i dane modali. Przykłady to `private readonly service: OrdersService = inject(OrdersService)`, `protected readonly isSaving: WritableSignal<boolean> = signal(false)` i `protected readonly email: FormControl<string> = new FormControl('', { nonNullable: true })`.
+
 ### [3.2a] Błędy typów w API frameworka i bibliotek
 
 Gdy TypeScript zgłasza błąd dla wywołania API frameworka lub biblioteki, nie usuwaj ani nie podmieniaj argumentu, opcji albo query tylko po to, by błąd zniknął. Najpierw:
@@ -382,19 +401,26 @@ Dotyczy to w szczególności query, referencji do elementów, callbacków, event
 
 Przy otwieraniu modali preferuj wzorzec `const modal = ...`, aby zamykać modal przez referencję lokalną.
 
-Nowe modale formularzowe muszą mieć typed form:
+Nowe modale formularzowe korzystają z typowanego API formularzy. Wybierz jedną ścieżkę:
 
-- `FormGroup<T>` dla formularza,
-- jawne `FormControl<T>` dla kontrolek,
+- **Reactive Forms:** użyj `FormGroup<T>` dla formularza i jawnych `FormControl<T>` dla kontrolek. To ścieżka dla Angulara 20 oraz dla Angulara 22, gdy integracja pól wymaga Reactive Forms. Zachowaj publiczne API własnych kontrolek.
+- **Signal Forms (Angular 22):** preferuj to API dla nowego samodzielnego formularza, jeśli komponenty pól je obsługują i da się zachować walidację, blokadę zapisu oraz obsługę submitu. [Signal Forms](https://angular.dev/guide/forms/signals/overview)
+
+Dla obu ścieżek obowiązują:
+
 - payload budowany i normalizowany w TypeScript przed requestem,
 - walidacje, disable/enable i stany zapisu prowadzone w TS, bez ad hoc kontrolek i warunków biznesowych rozproszonych po template,
 - submit guard / in-flight guard, żeby szybkie wielokrotne kliknięcia nie wysyłały kolejnej mutacji.
+
+Istniejące formularze oparte na `FormControl`, CVA, `[control]` albo `updateOn: "submit"` migruj osobno po sprawdzeniu API pola i scenariuszy formularza.
 
 ### [3.4] Reaktywny state
 
 Dobieraj reaktywność do wymaganego zachowania w czasie życia widoku. Przed dodaniem `effect()`, subskrypcji albo konwersji `toSignal()` / `toObservable()` ustal, jaka zmiana źródła ma powodować jaką aktualizację UI lub operację. Sama dostępność reaktywnego API ani możliwość zmiany wartości nie uzasadniają obserwacji.
 
 Jeśli wartość jest potrzebna tylko podczas inicjalizacji albo akcji użytkownika, odczytaj istniejący stan w tym momencie. Przykład: wybór prezentacji menu przy jego otwarciu może korzystać z aktualnej właściwości serwisu, gdy produkt nie wymaga przełączania już otwartego menu po zmianie urządzenia. Nie dodawaj publicznego sygnału ani efektu wyłącznie na potrzeby takiego jednorazowego odczytu.
+
+Typ urządzenia ustalony przy starcie z user agenta lub innych cech urządzenia traktuj jako stały w sesji. Komponent czyta istniejącą flagę po inicjalizacji serwisu, także przy OnPush. Dla samego typu urządzenia nie dodawaj AsyncPipe, subskrypcji, toSignal, effect ani osobnego sygnału. Emulacja innego urządzenia w DevTools w trakcie sesji nie jest podstawą do dodania reaktywności. Rozmiar viewportu, orientację i breakpointy obserwuj tam, gdzie zmiana ma wpływać na otwarty widok.
 
 Zachowaj reaktywność, gdy zmiana rzeczywiście powinna aktualizować aktywny widok, np. przy zmianie edytowanego zasobu, uprawnień, danych lub dostępnej przestrzeni dla otwartego panelu. Nie zastępuj takiej zależności jednorazowym odczytem. Scenariusz odtwarzany w DevTools oceń względem wymagań produktu i rzeczywistych zmian środowiska; sam sposób odtworzenia nie rozstrzyga, czy obserwacja jest potrzebna.
 
@@ -409,14 +435,16 @@ Preferuj:
 
 Globalne zdarzenia środowiska, takie jak viewport albo device type, obsługuj w
 właścicielu infrastruktury i udostępniaj przez publiczny `Observable` albo signal.
-Komponent potomny ma konsumować ten stan; nie dodawaj równoległego `HostListener`
+Komponent potomny ma konsumować ten stan; nie dodawaj równoległego nasłuchiwania zdarzenia
 do `window`/`document`, chyba że serwis nie udostępnia potrzebnego kontraktu.
 
 Operacje zależne od zmiennej tożsamości zasobu prowadź według [3.19](references/conditional-playbooks.md#319-kontekst-operacji-asynchronicznych); stan pochodny wyliczaj zamiast synchronizować kopie flag.
 
+**Angular 22:** dla odczytu zależnego od stanu widoku rozważ `resource()` dla loadera opartego na Promise, `httpResource()` dla odczytu HTTP albo `rxResource()` dla loadera zwracającego Observable. Zachowaj publiczny kontrakt Observable i pipeline RxJS tam, gdzie potrzebujesz operatorów takich jak `debounceTime` i `switchMap`, określonej kolejności, retry albo współdzielenia. Do integracji używaj `toSignal()` przy odczycie Observable jako sygnału i `toObservable()` przy włączeniu sygnału do pipeline'u RxJS. Mutacje prowadź przez jawny przepływ zapisu. W Angularze 20 preferuj istniejące `HttpClient` i RxJS. [Angular resource](https://angular.dev/api/core/resource)
+
 ### [3.5] Nowoczesne API komponentów
 
-Dla nowych komponentów ZAWSZE używaj signalowego API Angulara jako domyślnego kontraktu komponentu:
+**Angular 20 i 22:** w nowych komponentach domyślnie stosuj poniższe API. **Angular 21:** w nowych komponentach domyślnie stosuj tę samą listę po potwierdzeniu dostępności i zgodności konkretnego API w zainstalowanym wydaniu oraz zgodności z kontraktem komponentu i jego konsumentów. Gdy API jest niedostępne, zgodność pozostaje niepotwierdzona lub kontrakt wymaga innego podejścia, dla danej deklaracji zachowaj działający lokalny wzorzec. **Angular 22:** stosuj ten sam styl dla nowych deklaracji w istniejących komponentach i deklaracji modernizowanych w ramach zadania. Obowiązują opisane niżej wyjątki kompatybilności.
 
 - `input()` dla wejść komponentu,
 - `input.required<T>()` dla obowiązkowych wejść,
@@ -424,7 +452,8 @@ Dla nowych komponentów ZAWSZE używaj signalowego API Angulara jako domyślnego
 - `model()` tylko dla świadomego two-way bindingu,
 - `viewChild()` / `viewChildren()` / `contentChild()` / `contentChildren()` dla query,
 - `signal()` dla lokalnego mutowalnego state'u,
-- `computed()` dla wartości pochodnych.
+- `computed()` dla wartości pochodnych, wyliczanych ze źródła i odczytywanych przez konsumenta,
+- `linkedSignal()` dla zapisywalnego stanu zależnego od źródła, np. wyboru, który użytkownik może zmienić, a zmiana katalogu może go unieważnić.
 
 Typuj `input()`, `input.required<T>()`, `output()` i `model()` jawnie.
 Aliasy stosuj tylko wtedy, gdy wynikają z istniejącego publicznego API albo kompatybilności wstecznej.
@@ -436,9 +465,19 @@ Odstępstwo od Signals API jest dopuszczalne tylko wtedy, gdy wymusza je istniej
 
 W istniejących komponentach migruj dotykany fragment do Signals API tylko wtedy, gdy nie poszerza to zakresu zmiany i nie zwiększa ryzyka regresji. Nie rób szerokiej migracji dekoratorów przy okazji małej poprawki.
 
-Preferuj `standalone` komponenty i lokalne `imports`, jeśli plik lub moduł w okolicy już działa w tym stylu.
-Angular 20 traktuje standalone jako domyślny kierunek, ale istniejące projekty mogą mieć jawne `standalone: true`, NgModules albo mieszany etap migracji; zachowaj lokalną konwencję w edytowanym obszarze zamiast robić migrację przy okazji.
-Nie mieszaj nowego stylu z legacy wzorcem tylko po to, żeby refaktoryzować niepowiązany kod.
+**Angular 22:** używaj `effect()` do synchronizacji z zewnętrznym API, np. zapisu preferencji do storage. Gdy synchronizacja wymaga już wyrenderowanego DOM, użyj `afterRenderEffect()`. Wartości pochodne wyrażaj przez `computed()`. Szczegóły efektów i inicjalizacji opisują [3.7] i [referencja](references/initialization-and-effects.md).
+
+**Wybór w tabeli.** Jeśli aktywny wiersz zawsze wynika z danych, np. jest pierwszym dostępnym wierszem, wylicz go przez `computed(() => this.rows()[0]?.id ?? null)`. Jeśli użytkownik może wskazać wiersz, użyj `linkedSignal()` z regułą zachowania poprzedniego ID, o ile nadal występuje na liście, oraz resetu do `null` po jego usunięciu.
+
+**Select i modal.** Użyj `model()` w selekcie, który udostępnia bieżącą wartość przez `[(value)]` i przekazuje wybór przy każdej zmianie. W modalu z przyciskami „Zapisz” i „Anuluj” przyjmij wartość początkową przez `input()`, przechowuj roboczą wartość lokalnie i emituj ją przez `output()` dopiero przy zapisie. Anulowanie pozostawia wartość rodzica bez zmian.
+
+Nowe komponenty w Angularze 20 i 22 twórz jako standalone z lokalnymi `imports`. Istniejący moduł może je importować i reeksportować. Przy zmianie istniejącego komponentu zachowaj sposób rejestracji, jeśli migracja nie jest częścią zadania. Dodając zależności szablonu, korzystaj z publicznej integracji używanej w edytowanym projekcie.
+
+**Angular 20 i 22:** w komponentach i dyrektywach deklaruj zdarzenia oraz wiązania hosta w metadanych `host`. Przykład globalnego zdarzenia: `host: { "(window:resize)": "onResize()" }`. Przekazuj `$event` tylko wtedy, gdy metoda go potrzebuje. Przy modernizacji istniejącego dekoratora zachowaj cel zdarzenia, modyfikatory, argumenty oraz zachowanie handlera. To preferowany zapis Angulara. Zmiana jest opcjonalna przy aktualizacji wersji i sama nie wpływa na wydajność. [Wiązania hosta](https://angular.dev/guide/components/host-elements#prefer-using-the-host-property-over-the-decorators)
+
+**Angular 22:** w nowym komponencie pomijaj `changeDetection` dla domyślnego `OnPush`. Ustaw `Eager` jawnie, gdy zachowanie wymaga sprawdzania przy cyklach niezależnych od wejść, np. istniejący kontrakt dopuszcza mutację kolekcji w miejscu. Przy takim wyjątku opisz konkretny przypadek. **Angular 20:** stosuj jawną deklarację `OnPush`, kiedy wybierasz tę strategię. Brak deklaracji oznacza tam `Default`. [Change detection](https://angular.dev/guide/components/advanced-configuration#changedetectionstrategy)
+
+Przed przejściem na `OnPush` sprawdź, jak aktualizacje po HTTP, timerach i callbackach bibliotek trafiają do widoku. Użyj sygnału odczytywanego w szablonie, `AsyncPipe` lub uzasadnionego `markForCheck()`. Usunięcie `NgZone.run()` jest bezpieczne, gdy zmiana ma własne powiadomienie dla Angulara. Obsługa komponentu bez Zone.js i zmiana providera całej aplikacji mają osobne kryteria weryfikacji. [Zoneless](https://angular.dev/guide/zoneless)
 
 Preferuj `inject()` dla nowych zależności w komponentach, dyrektywach, pipe'ach i serwisach.
 Zostań przy constructor injection, jeśli zachodzi którykolwiek z poniższych warunków:
@@ -504,13 +543,19 @@ W nowych i przebudowywanych komponentach stosuj domyślny podział:
 
 Constructor i `ngOnInit` mają pozostać krótkimi punktami orkiestracji. Nie przenoś rozbudowanego konstruktora w całości do `ngOnInit`: wydziel długie pipeline'y, pętle rejestrujące subskrypcje i logikę domenową do metod nazwanych według odpowiedzialności. Zachowaj kolejność inicjalizacji i jedno miejsce rejestracji każdego procesu. Krótkie callbacki pozostaw inline zgodnie z [3.1]; nie twórz mechanicznych helperów dla pojedynczych instrukcji.
 
+Gdy modal inicjalizuje kilka formularzy lub kroków, `ngOnInit` pobiera dane wejściowe i wywołuje nazwane operacje inicjalizacji. Mapowanie i ustawianie wartości rozdziel według rzeczywistych odpowiedzialności formularza. Jeżeli reset kroku przywraca te same wartości, współdziel mapowanie między inicjalizacją a resetem. Zachowaj kolejność i emisje kontrolek, jeśli wartość uruchamia pobranie danych zależnych.
+
 To konwencja czytelności i cyklu życia, nie optymalizacja wydajności ani bezwzględny zakaz subskrypcji w constructorze. Constructor i `ngOnInit` wykonują się raz na instancję; callback efektu może wykonywać się wielokrotnie. Zachowaj uzasadniony lokalny wzorzec, gdy przeniesienie zmieniałoby wymagany moment rejestracji albo zachowanie synchronicznych emisji.
 
 W `ngOnInit` początkowe inputy są ustawione, ale hook nie obsługuje ich późniejszych zmian ani nie gwarantuje gotowego DOM/query widoku. Nie odczytuj wymaganego inputu bezpośrednio w constructorze. `ngOnInit` nie zapewnia injection context: przechwyć `DestroyRef`/`Injector` przez `inject()` w polu lub constructorze i przekazuj je jawnie do API, które ich potrzebuje, np. `takeUntilDestroyed(this.destroyRef)`. Metoda wywołana synchronicznie z constructora nadal działa w jego injection context; ta sama metoda wywołana z `ngOnInit` już go nie otrzymuje.
 
 Przed dodaniem lub przeniesieniem efektów/subskrypcji wczytaj [inicjalizację i efekty](references/initialization-and-effects.md), zwłaszcza zasady śledzenia odczytów w wydzielonych metodach i cleanupu między wykonaniami.
 
-`ngOnChanges` jest niezalecane i dopuszczalne wyłącznie w ostateczności, gdy istniejący kontrakt lub kompatybilność wyklucza prostsze rozwiązanie. Dla stanu pochodnego preferuj signalowe inputy i `computed()`; w dotykanym legacy kodzie rozważ wąskie settery inputów, jeżeli szeroka migracja zwiększa ryzyko. Skutki uboczne obsługuj zgodnie z [3.7], a requesty przez właściwy pipeline. Jeśli `ngOnChanges` jest konieczne, nazwij konkretny powód i ogranicz reakcję do istotnych zmian inputów. Nie wymieniaj go mechanicznie na efekt synchronizujący kopie stanu ani nie migruj niepowiązanego kodu.
+**Zakaz przekazywania danych przez `ngOnChanges`.** Nie dodawaj i nie zostawiaj hooka, którego jedynym zadaniem jest przekazanie wartości wejścia do pola, sygnału zapisywalnego, settera, metody albo innej warstwy stanu. Zakaz dotyczy również pojedynczej gałęzi w hooku wykonującym inne operacje. Prześledź wywoływane metody i settery: przypisanie lub czyste wyliczenie ukryte za `setX(this.x())` nadal podlega zakazowi. Alias i zgodność nazwy wiązania nie uzasadniają takiej konstrukcji. Nie przenoś tej samej kopii do `effect()` ani innego hooka.
+
+- Odczytuj `input()` bezpośrednio, gdy stan jest wartością wejścia. Dla czystego wyliczenia użyj `computed()`. Użyj `linkedSignal()`, jeśli komponent rzeczywiście może zmienić własny stan i trzeba określić jego zachowanie po zmianie źródła.
+- Zachowaj publiczną nazwę wiązania jako nazwę sygnału. Przed usunięciem settera lub pola sprawdź odczyty i zapisy do instancji w konsumentach. Aktualizację deklaratywną wykonuj przez stan rodzica i istniejące wiązanie, a wejście komponentu tworzonego dynamicznie ustawiaj przez `ComponentRef.setInput()`.
+- `ngOnChanges` dopuszczaj w ostateczności dla konkretnej operacji, dla której liczy się moment lub zestaw zmian, np. przepięcia subskrypcji formularza lub wywołania API widgetu. Zachowaj kolejność, warunki `firstChange` i obsługę kilku wejść zmienionych razem. Usuń z hooka niezależne kopie danych, także gdy sam hook musi pozostać. Skutki uboczne obsługuj zgodnie z [3.7], a requesty przez właściwy pipeline. W dotykanym kodzie legacy rozważ wąski setter wykonujący rzeczywistą operację, jeżeli szersza migracja zwiększa ryzyko. Nie migruj niepowiązanego kodu.
 
 ### [3.7] `computed()` i `effect()`
 
@@ -678,11 +723,11 @@ KLUCZ.TLUMACZENIA: Tłumaczenie po polsku
 
 ## 4. Animacje
 
-Dla nowego kodu preferuj natywne animacje Angulara przez CSS oraz `animate.enter` i `animate.leave`.
-Nie dodawaj nowych triggerów z `@angular/animations`, `trigger()`, `transition()` ani `animate()`, jeśli efekt da się zrobić przez CSS.
+**Angular 20.2 i nowszy:** nowe animacje opieraj na CSS. Dla wejścia elementu używaj `animate.enter`, dla usunięcia z DOM używaj `animate.leave`. Zmiany stanu elementu, który pozostaje w DOM, realizuj przez CSS transitions albo keyframes. W Angularze 20.0 i 20.1 używaj możliwości dostępnych w danym minorze i zachowaj istniejące API wejścia i wyjścia, jeśli wymaga go komponent.
 
-Klasy animacji trzymaj w SCSS komponentu i nazywaj zgodnie ze strukturą HTML.
-Dla wejścia elementu używaj `animate.enter`, dla usunięcia z DOM używaj `animate.leave`.
+Przed dodaniem animacji sprawdź wzorce ruchu dostępne w projekcie. Gdy zbiór rośnie, organizuj implementacje według rodzin ruchu i zachowaj jeden publiczny punkt wejścia. Konkretne nazwy plików i klas opisuje skill danego design systemu. Wspólne definicje mogą przechowywać czas, easing i obsługę ograniczonego ruchu, a komponent wybiera element i moment uruchomienia.
+
+Reguły klas animacji i powiązane `@keyframes` umieszczaj przy bloku animowanego elementu, zgodnie z hierarchią HTML. Jeśli efekt zależy od nowszego CSS, np. `interpolate-size` przy przejściu do `height: auto`, sprawdź zachowanie w przeglądarkach wspieranych przez aplikację. Uwzględnij `prefers-reduced-motion`. [Migracja animacji](https://angular.dev/guide/animations/migration)
 
 Dla list animuj element, który faktycznie pojawia się albo znika z DOM.
 Jeśli sąsiednie elementy mają płynnie zmieniać pozycję, dodaj przejście na właściwościach layoutu lub transformacji w klasie elementu listy.

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 import { TableApiGuide } from "../../components/TableApiGuide";
 
 const labels = {

@@ -2,6 +2,18 @@
 
 Wczytuj ten plik tylko przy audycie wersji, analizie regresji zachowania skilla albo przygotowaniu publikacji.
 
+## 1.33.0
+
+Zakazano przekazywania lub kopiowania wejść przez ngOnChanges, również za pośrednictwem setterów i w pojedynczych gałęziach hooka. Zachowano reakcje, które wykonują operację zależną od momentu lub kolejności zmian.
+
+## 1.32.6
+
+Doprecyzowano obsługę błędu odczytu i ograniczono dodatkowe akcje ponawiania do przypadków przewidzianych w projekcie widoku. Ujednolicono tę zasadę w checkliście oraz playbookach §3.13 i §3.20.
+
+## 1.31.0
+
+Rozróżniono reguły dla Angulara 20 i 22. Ustalono domyślne OnPush, wymagane standalone i control flow w nowym kodzie oraz kryteria migracji reaktywności widoku. Dodano warunki użycia Signal Forms i asynchronicznych sygnałów oraz reguły organizacji i kompatybilności animacji CSS.
+
 ## 1.29.1
 
 Doprecyzowano dobór reaktywności według wymaganej reakcji aktywnego widoku. Odczyt podczas inicjalizacji lub akcji użytkownika korzysta z istniejącego stanu bez dodatkowej obserwacji. Zachowano reaktywne aktualizacje wymagane przez zmiany danych, uprawnień i geometrii otwartego panelu oraz ocenę scenariuszy DevTools według wymagań produktu.

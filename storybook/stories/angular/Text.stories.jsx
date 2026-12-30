@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import "@angular/compiler";
-import { expect, waitFor, within } from "@storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 import {
   VoteyTextColors,
   VoteyTextVariants,

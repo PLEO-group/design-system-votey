@@ -20,6 +20,20 @@ wsparcia przeglądarek, sprawdź dokumentację tego API.
    standard lokalny. Jeśli przez to wymaganie zadania pozostaje niespełnione,
    wskaż konkretną decyzję, np. zmianę API komponentu DS lub zakres wyjątku.
 
+## Dostęp do MWG przed implementacją
+
+1. Przy zadaniu objętym MWG wykonaj `search` i przeczytaj pasujący przewodnik przed edycją kodu.
+   W środowisku z ograniczoną siecią użyj zatwierdzonej ścieżki dostępu do npm.
+   W Codex użyj `sandbox_permissions: "require_escalated"` dla konkretnego polecenia MWG.
+2. Gdy sandbox zwróci `ENOTFOUND`, `EAI_AGAIN`, timeout lub podobny błąd dostępu
+   do rejestru, ponów to samo polecenie raz z zatwierdzonym dostępem do sieci.
+   Błąd uruchomienia nie oznacza pustego wyniku wyszukiwania ani awarii rejestru.
+3. Jeśli dostęp jest niedostępny albo próba ponownie zawiedzie, uruchom polecenie
+   z cache, np. `npx --offline -y modern-web-guidance@latest search "<query>"`
+   z argumentami wskazanymi w zainstalowanym skillu. Na Windows użyj `npx.cmd`.
+   Jeśli cache nie wystarczy, sprawdź katalog `guides/` zainstalowanego skilla
+   i przeczytaj odpowiedni lokalny przewodnik.
+
 ## Znane przypadki
 
 - **Motyw.** Stosuj [firmowy kontrakt Angulara](../../pleo-design-system/references/angular-grid-and-theming.md),

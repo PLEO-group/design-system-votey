@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import { useArgs } from "@storybook/preview-api";
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { useArgs } from "storybook/preview-api";
+import { expect, fn, userEvent, within } from "storybook/test";
 import "./RadioButton.stories.scss";
 
 const radioButtonInputs = [

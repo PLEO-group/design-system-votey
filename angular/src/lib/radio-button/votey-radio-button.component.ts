@@ -93,7 +93,7 @@ export class VoteyRadioButtonComponent extends VoteyFormControlApplyDirective<un
     () =>
       this.options()
         .map((option) =>
-          this.translator.translate(option.ariaLabel ?? option.label)
+          this.translator.translate(option.ariaLabel ?? option.label ?? "")
         )
         .join(", ")
   );

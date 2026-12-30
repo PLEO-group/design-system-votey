@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 
 function setChipInputs(componentRef, props) {
   componentRef.setInput("label", props.label);

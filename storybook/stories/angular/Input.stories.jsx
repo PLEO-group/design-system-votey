@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import { useArgs } from "@storybook/preview-api";
-import { fn } from "@storybook/test";
+import { useArgs } from "storybook/preview-api";
+import { fn } from "storybook/test";
 import { getIconList } from "../../utils/assetLoader";
 import "./Input.stories.scss";
 
